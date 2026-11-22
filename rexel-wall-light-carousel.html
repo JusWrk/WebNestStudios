@@ -1,0 +1,37 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Wall light swap</title><style>body{font:16px system-ui;background:#edf4ef;color:#14382d;max-width:740px;margin:35px auto;padding:16px}header,section{background:white;padding:24px;border-radius:16px;margin-bottom:14px}header{background:#153d30;color:white}h1{font-size:3em;margin:0}button,summary{cursor:pointer}button,input{font:inherit;padding:9px;border:1px solid #9cb7a9;border-radius:8px;background:white;margin:3px}button[aria-pressed=true],#pick,#own{background:#185b42;color:white}article{background:#edf4ef;padding:18px;border-radius:14px;margin:12px 0}a{color:#185b42}input{width:65px}</style><header>Ellesmere Port Electrical Services<h1>Wall light swap</h1><strong>£15.00 per fitting</strong><p>Replace an existing wall light at the same point.</p></header><section><p>Choose either</p><button id=own>Fit customer-supplied luminaire</button><p>or</p><details><summary><strong>Buy stock items</strong></summary><p>Rexel catalogue preview. Branch stock and product prices to be confirmed.</p><nav aria-label="Wall light categories"></nav><article aria-live=polite></article><button id=prev aria-label="Previous light">‹</button><output id=pos></output><button id=next aria-label="Next light">›</button></details></section><section><label>Number of fittings <input id=qty type=number min=1 step=1 value=1></label><p id=total role=status></p></section><script>
+const groups=['Living room wall','Utility — internal','Utility — external'];
+const base='https://www.rexel.co.uk/uki/root-category/Luminaires-%26-Lighting/';
+const indoor='Decorative-Indoor-Luminaires/Decorative-Indoor-Wall-Lights/';
+const black=['Aurora Walle Black','Black GU10 up/down wall light','2500955553',base+indoor+'Wall-Light-Fixed-Up-Down-GU10-Max-35W-160X60mm-Black-Alu/p/2500955553'];
+const grey=['Aurora Walle Grey','Grey GU10 up/down wall light','2500955554',base+indoor+'Walle-Grey-Gu10-Ip44-35W-Up-Down-Wall-Light/p/2500955554'];
+const carina=['Eterna Carina White','17 W LED wall or ceiling light','2500972897','https://www.rexel.co.uk/uki/search/?text=2500972897'];
+const seran=['Saxby Seran Eyelid','Matt black 12 W LED bulkhead','2500827100',base+'Bulkheads/Bulkhead-External-Eyelid-Wall-Cw-LED-12W-300mm-Matt-Black-IP44/p/2500827100'];
+const products=[[black,grey],[carina],[seran,grey]];
+const get=id=>document.getElementById(id);
+let group=0,index=0,selection='';
+const buttons=groups.map((name,i)=>{
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.onclick=()=>{group=i;index=0;render()};
+ document.querySelector('nav').append(button);
+ return button;
+});
+function update(){
+ const quantity=Math.max(1,Math.floor(Number(get('qty').value)||1));
+ get('total').textContent=(selection||'Customer-supplied luminaire')+' · Fitting subtotal £'+(quantity*15).toFixed(2)+(selection?' + product price to be confirmed':'');
+}
+function render(){
+ const list=products[group];
+ const [name,desc,code,url]=list[index];
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===group));
+ document.querySelector('article').innerHTML='<small>Rexel product '+code+'</small><h2>'+name+'</h2><p>'+desc+'</p><p><a target="_blank" rel="noopener noreferrer" href="'+url+'">View fitting at Rexel</a></p><button id="pick">Select this light</button>';
+ get('pick').onclick=()=>{selection=name;update()};
+ get('pos').textContent=(index+1)+' of '+list.length;
+ get('prev').disabled=get('next').disabled=list.length<2;
+ get('prev').onclick=()=>{index=(index+list.length-1)%list.length;render()};
+ get('next').onclick=()=>{index=(index+1)%list.length;render()};
+}
+get('own').onclick=()=>{selection='';document.querySelector('details').open=false;update()};
+get('qty').oninput=update;
+render();update();
+</script></html>
