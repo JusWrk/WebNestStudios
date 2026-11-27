@@ -1,0 +1,1 @@
+Upload index.html and the demo-assets folder to the root of the WebNestStudios repository. Keep existing logo.png and rexel-wall-light-carousel.html. This adds Juswrk Electrical Services and HJA Fencing to the demo section.
