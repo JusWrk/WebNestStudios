@@ -1,7 +1,11 @@
-WEBNEST STUDIOS — VIBRANT SERVICE REFRESH
+WEBNEST STUDIOS — TRADES SUBSCRIPTION REFRESH
 
-Replace index.html in the root of JusWrk/WebNestStudios (branch root). The new service images and ClaiRE portrait are embedded in index.html, so uploading that file is sufficient. Existing logo.png, demo-assets and rexel-wall-light-carousel.html remain in the repository.
+Replace index.html in JusWrk/WebNestStudios, branch root. The service, pricing and ClaiRE images are embedded in the homepage. Existing logo.png and demo files remain in place. Separate JPG assets are included for future editing.
 
-service-assets contains separate high quality JPG copies for future editing. All eight service illustrations and the ClaiRE persona were generated for this refresh. ClaiRE is visibly described as an AI persona. The enquiry form still builds a local draft; no live AI chat or automatic sending is connected.
+Main prices: £8/week for up to 10 product/service/variant listings; new websites £25/page; telephone services £5/day. The listing subscription and page creation prices are shown separately.
 
-The GitHub publishing attempt was denied: Resource not accessible by integration. This ZIP has not been published to GitHub.
+ClaiRE has a service-specific description on each card and a discreet AI assistant label. The enquiry form prepares a local draft and does not send messages automatically.
+
+GitHub refused the earlier publishing attempt with Resource not accessible by integration. This updated package is not published.
+
+Domain and hosting combined package added: from £150 per annum.
